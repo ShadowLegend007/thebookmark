@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@layer base {
+  ::-webkit-scrollbar {
+    display: none;
+  }
+  * {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+:root{
+  .nunito{
+    font-family: "Nunito", sans-serif;
+  }
+  .cabin{
+    font-family: "Cabin Sketch", sans-serif;
+  }
+  .playwrite{
+    font-family: "Playwrite CU Guides", cursive;
+  }
+  .mynerve{
+    font-family: "Mynerve", cursive;
+  }
+  .gluten{
+    font-family: "Gluten", cursive;
+  }
+  .story_Script{
+    font-family: "Story Script", sans-serif;
+  }
+}
+
+@layer utilities {
+  @keyframes marquee {
+    0% {
+      transform: translateX(0%);
+    }
+    100% {
+      transform: translateX(-100%);
+    }
+  }
+  .animate-marquee {
+    animation: marquee 25s linear infinite;
+  }
+}
