@@ -5,8 +5,8 @@ import ReviewBox from "../components/ReviewBox";
 const Review = () => {
   return (
     <div className="flex flex-col w-full">
-      <div className="w-full flex justify-between items-center mb-4">
-        <p className="gluten text-2xl">Review</p>
+      <div className='w-full flex justify-between items-center mb-4'>
+        <p className='gluten text-base sm:text-2xl'>Top User Reviews</p>
       </div>
 
       <div className="flex overflow-hidden w-full mask-image-linear-gradient [--marquee-state:running] has-[.review-card:hover]:[--marquee-state:paused]">

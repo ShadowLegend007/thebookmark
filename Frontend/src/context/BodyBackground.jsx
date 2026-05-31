@@ -23,7 +23,7 @@ const BodyBackground = () => {
   }, []);
 
   return (
-    <div className="bg-[#EAE6D7] absolute top-0 left-0 w-full h-[40%] rounded-tr-4xl rounded-bl-4xl z-0">
+    <div className="bg-[#EAE6D7] absolute top-0 left-0 w-full h-[16%] sm:h-[22%] md:h-[26%] lg:h-[30%] rounded-tr-4xl rounded-bl-4xl z-0">
       <style>
         {`
             @keyframes leftRight {
@@ -36,26 +36,14 @@ const BodyBackground = () => {
             }
           `}
       </style>
-      <div className="w-full flex justify-end pt-17 p-4 lg:pt-17 lg:pr-17 absolute z-90 gap-4">
+      <div className="w-full flex justify-end pt-3 sm:pt-4 p-3 sm:p-4 lg:pr-12 absolute z-90 gap-3 sm:gap-4">
         <>
-          <p className="cursor-pointer nunito text-xl">
-            Hi{" "}
-            <b className="text-2xl" onClick={() => navigate("/account")}>
-              Rajdeep
-            </b>
-          </p>
-          <div ref={notificationRef} className="relative z-50">
-            <div
-              onClick={() => setShowNotifications(!showNotifications)}
-              className="h-8 w-8 flex justify-center items-center rounded-2xl cursor-pointer hover-left-right bg-[#fff456] text-[#FF7556]"
-            >
-              <FontAwesomeIcon icon={faBell} />
-            </div>
-            <div
-              className={`absolute right-0 top-12 transition-all duration-300 origin-top-right transform ${showNotifications ? "scale-100 opacity-100 visible" : "scale-95 opacity-0 invisible pointer-events-none"}`}
-            >
-              <Notification />
-            </div>
+          <div
+            onClick={() => navigate("/account")}
+            className="h-9 w-9 sm:h-10 sm:w-10 flex justify-center items-center rounded-full cursor-pointer bg-white text-gray-700 shadow-[2px_2px_10px_rgba(0,0,0,0.05)] border border-gray-100 hover:bg-gray-50 transition-colors z-50 mr-1"
+            aria-label="User Account"
+          >
+            <FontAwesomeIcon icon={faUser} className="text-lg" />
           </div>
         </>
         <div className="hidden">

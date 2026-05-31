@@ -24,15 +24,15 @@ const RecentUploaded = () => {
   return (
     <div className="flex flex-col w-full">
       <div className="w-full flex justify-between items-center mb-4">
-        <p className="gluten text-2xl">Recent Uploaded</p>
+        <p className="gluten text-base sm:text-2xl">Recent Uploaded</p>
         <button
           onClick={() => navigate('/library')}
-          className="nunito cursor-pointer hover:underline text-[#FF7556] font-bold"
+          className="nunito cursor-pointer hover:underline text-[#FF7556] font-bold text-xs sm:text-base"
         >
           View All
         </button>
       </div>
-      <div className="flex gap-3 w-full overflow-x-auto example pb-4 scrollbar-hide">
+      <div className="book-carousel example">
         {allMaterials.slice(0, 4).map((documentData, index) => (
           documentData.dataFrom === "note" ? (
             <NotesLooks key={`note-${documentData.id}-${index}`} data={documentData} />

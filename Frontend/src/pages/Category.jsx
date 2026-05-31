@@ -36,8 +36,8 @@ const Category = () => {
 
   return (
     <div className="h-full w-full flex flex-col relative z-10 animate-fade-in-up">
-      <div className="pt-24 pr-4 lg:pr-17 pl-5 pb-2 shrink-0 z-20 flex flex-col gap-6">
-        <h2 className="text-4xl cabin w-fit">Category</h2>
+      <div className="pt-28 sm:pt-16 pr-3 sm:pr-4 lg:pr-12 pl-3 sm:pl-5 pb-2 shrink-0 z-20 flex flex-col gap-2 sm:gap-3">
+        <h2 className="text-xl sm:text-4xl cabin w-fit">Category</h2>
         <div className="flex gap-2 w-full pb-2 flex-wrap border-b border-gray-300">
           {alphabet.map((letter) => (
             <div

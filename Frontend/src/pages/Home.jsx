@@ -21,7 +21,9 @@ const Home = () => {
   return (
     <div className="w-full max-w-[1440px] h-full z-10 relative flex bg-[#FFFFFF] rounded-4xl shadow-[0px_0px_20px_0px_#D5D5D7] overflow-hidden">
       <SideBar />
-      <div className="flex-1 h-full relative flex flex-col overflow-hidden">
+      {/* On mobile: full width (sidebar is absolutely positioned overlay) */}
+      {/* On desktop: flex-1 to share space with sidebar */}
+      <div className="flex-1 min-w-0 h-full relative flex flex-col overflow-hidden pb-14 lg:pb-0">
         <BodyBackground />
         <div className="flex-1 h-full relative z-10 overflow-hidden">
           <Routes key={location.pathname} location={location}>

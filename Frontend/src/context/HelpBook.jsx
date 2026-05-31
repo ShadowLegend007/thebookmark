@@ -1,4 +1,4 @@
-import React, { useState, useRef } from "react";
+import React, { useState } from "react";
 import HTMLFlipBook from 'react-pageflip';
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { 
@@ -7,6 +7,7 @@ import {
   faMagnifyingGlassMinus, 
   faXmark 
 } from "@fortawesome/free-solid-svg-icons";
+import { useFlipBookLayout } from "../hooks/useFlipBookLayout";
 
 const bookData = [{
   id:1,
@@ -24,11 +25,19 @@ const bookData = [{
   date:"2026-03-29"
 }]
 
-const Page = React.forwardRef((props, ref) => {
+const Page = React.forwardRef(({ cornerStyle = "single", ...props }, ref) => {
+  const cornerClasses = {
+    "cover-front": "rounded-r-2xl",
+    "cover-back": "rounded-l-2xl",
+    left: "rounded-l-xl",
+    right: "rounded-r-xl",
+    single: "rounded-xl",
+  };
+
   return (
     <div className="page" ref={ref} style={props.style} onClick={props.onClick}>
       <div 
-        className={`w-full h-full bg-white overflow-hidden shadow-inner flex flex-col ${props.className || ''}`} 
+        className={`w-full h-full bg-white overflow-hidden shadow-inner flex flex-col min-w-0 ${cornerClasses[cornerStyle] || cornerClasses.single} ${props.className || ''}`} 
         style={props.bgColor ? { backgroundColor: props.bgColor } : {}}
       >
         {props.children}
@@ -40,8 +49,24 @@ const Page = React.forwardRef((props, ref) => {
 const HelpBook = ({ data }) => {
   const [zoomedImage, setZoomedImage] = useState(null);
   const [zoomLevel, setZoomLevel] = useState(1);
-  const [currentPage, setCurrentPage] = useState(0);
-  const bookRef = useRef();
+
+  const TOTAL_PAGES = 2 + bookData.length + 4;
+  const {
+    bookRef,
+    containerRef,
+    currentPage,
+    pageWidth,
+    pageHeight,
+    translateX,
+    bookContainerWidth,
+    isSinglePageLayout,
+    isFlipping,
+    handleFlip,
+    handleOrientationChange,
+    handleInit,
+    handleChangeState,
+    isReady,
+  } = useFlipBookLayout(TOTAL_PAGES);
 
   const BookCoverColor = ["#e76f51", "#2a9d8f", "#e9c46a", "#264653"];
   const bgColor = data?.id ? BookCoverColor[(data.id - 1) % BookCoverColor.length] : BookCoverColor[0];
@@ -54,39 +79,50 @@ const HelpBook = ({ data }) => {
 
   return (
     <>
-      <div 
-        className={`flex justify-center items-center w-full max-w-[840px] mx-auto h-[75vh] min-h-[450px] max-h-[700px] p-2 sm:p-4 mt-2 transition-transform duration-700 ease-in-out ${
-          currentPage === 0 
-            ? 'md:-translate-x-1/4' 
-            : currentPage >= 7 
-              ? 'md:translate-x-1/4' 
-              : 'translate-x-0'
-        }`}
+      <div
+        ref={containerRef}
+        className="flip-book-outer h-full w-full"
       >
-        <HTMLFlipBook
-          width={420}
-          height={600}
-          size="stretch"
-          minWidth={280}
-          maxWidth={420}
-          minHeight={400}
-          maxHeight={700}
-          maxShadowOpacity={0.3}
-          showCover={true}
-          mobileScrollSupport={true}
-          className=""
-          ref={bookRef}
-          onFlip={(e) => setCurrentPage(e.data)}
-        >
+        {isReady && (
+          <div
+            className="flip-book-container transition-transform duration-700 ease-in-out shrink-0 mx-auto"
+            style={{
+              width: bookContainerWidth,
+              height: pageHeight,
+              transform: `translateX(${translateX}px)`,
+            }}
+          >
+            <HTMLFlipBook
+              width={pageWidth}
+              height={pageHeight}
+              size="stretch"
+              minWidth={pageWidth}
+              maxWidth={pageWidth}
+              minHeight={pageHeight}
+              maxHeight={pageHeight}
+              maxShadowOpacity={0.3}
+              showCover={true}
+              usePortrait={true}
+              autoSize={false}
+              flippingTime={800}
+              mobileScrollSupport={true}
+              className={`flip-book-view ${isFlipping ? "is-flipping" : ""}`}
+              ref={bookRef}
+              onFlip={handleFlip}
+              onChangeOrientation={handleOrientationChange}
+              onInit={handleInit}
+              onChangeState={handleChangeState}
+            >
           {/* PAGE 1: FRONT COVER */}
           <Page 
-            className="rounded-r-2xl border-l-2 border-black/10 cursor-pointer" 
+            cornerStyle={isSinglePageLayout ? "single" : "cover-front"}
+            className="border-l-2 border-black/10 cursor-pointer" 
             bgColor={bgColor}
             onClick={() => {
               if (currentPage === 0) bookRef.current?.pageFlip()?.flipNext();
             }}
           >
-            <div className="flex flex-col h-full w-full bg-gradient-to-br from-white/10 to-transparent p-4">
+            <div className="flex flex-col h-full w-full min-w-0 bg-gradient-to-br from-white/10 to-transparent p-3 sm:p-4 page-content-animate">
               <div className="w-full flex justify-end pr-1">
                 <p className="bg-yellow-400 px-3 py-1 rounded-full w-fit text-[10px] md:text-xs font-extrabold text-gray-900 shadow-sm border border-yellow-500/50">
                   ? Support
@@ -98,7 +134,7 @@ const HelpBook = ({ data }) => {
                   <FontAwesomeIcon icon={faBookOpen} className="text-3xl md:text-4xl text-white drop-shadow-md" />
                 </div>
                 
-                <h2 className="text-white text-[32px] sm:text-[36px] md:text-[40px] font-extrabold text-center playwrite leading-tight drop-shadow-lg tracking-wide uppercase">
+                <h2 className="text-white text-[24px] sm:text-[36px] md:text-[40px] font-extrabold text-center playwrite leading-tight drop-shadow-lg tracking-wide uppercase">
                   Help <br/> Guide
                 </h2>
               </div>
@@ -106,8 +142,8 @@ const HelpBook = ({ data }) => {
           </Page>
 
           {/* PAGE 2: INSIDE COVER (INDEX) */}
-          <Page className="bg-zinc-50 border-r border-zinc-200">
-            <div className="flex flex-col h-full w-full text-zinc-900 pt-5 pb-8 px-4 bg-zinc-50/50">
+          <Page cornerStyle={isSinglePageLayout ? "single" : "left"} className="bg-zinc-50 border-r border-zinc-200">
+            <div className="flex flex-col h-full w-full min-w-0 text-zinc-900 pt-3 sm:pt-5 pb-4 sm:pb-8 px-2 sm:px-4 bg-zinc-50/50">
               <div className="flex items-center justify-center pb-4 border-b-2 border-zinc-200 shrink-0">
                 <h2 className="text-[20px] md:text-[24px] font-extrabold tracking-widest uppercase text-zinc-800">
                   Index
@@ -135,10 +171,10 @@ const HelpBook = ({ data }) => {
 
           {/* PAGES 3+: CONTENT */}
           {bookData.map((item, index) => (
-            <Page key={item.id} className="bg-white">
-              <div className="flex flex-col h-full w-full text-zinc-800 pt-5 pb-8 px-4">
-                <div className="flex justify-between items-end pb-3 border-b-2 border-zinc-200 shrink-0 mb-4">
-                  <h2 className="text-[18px] md:text-[22px] font-extrabold text-zinc-900 truncate pr-2 leading-none uppercase tracking-wide">
+            <Page key={item.id} cornerStyle={isSinglePageLayout ? "single" : index % 2 === 0 ? "left" : "right"} className="bg-white">
+              <div className="flex flex-col h-full w-full min-w-0 text-zinc-800 pt-3 sm:pt-5 pb-4 sm:pb-8 px-2 sm:px-4">
+                <div className="flex justify-between items-end pb-2 sm:pb-3 border-b-2 border-zinc-200 shrink-0 mb-2 sm:mb-4 gap-2">
+                  <h2 className="text-[14px] sm:text-[18px] md:text-[22px] font-extrabold text-zinc-900 truncate leading-none uppercase tracking-wide min-w-0">
                     {item.heading}
                   </h2>
                   <span className="text-[10px] font-extrabold text-zinc-400 whitespace-nowrap leading-none uppercase">
@@ -152,7 +188,7 @@ const HelpBook = ({ data }) => {
                   </h3>
                 )}
                 
-                <div className="flex-1 overflow-y-auto pr-2 text-[12px] md:text-[14px] leading-relaxed text-zinc-700 font-medium">
+                <div className="flex-1 min-h-0 overflow-y-auto pr-1 sm:pr-2 text-[11px] sm:text-[12px] md:text-[14px] leading-relaxed text-zinc-700 font-medium">
                   <p className="text-justify mb-4">{item.description}</p>
                   
                   {item.image && (
@@ -174,8 +210,8 @@ const HelpBook = ({ data }) => {
           ))}
 
           {/* FINAL CONTENT PAGE */}
-          <Page className="bg-zinc-800">
-            <div className="flex flex-col h-full w-full justify-center items-center text-white pb-8 p-4 bg-gradient-to-t from-black/30 to-transparent">
+          <Page cornerStyle={isSinglePageLayout ? "single" : "left"} className="bg-zinc-800">
+            <div className="flex flex-col h-full w-full min-w-0 justify-center items-center text-white pb-4 sm:pb-8 p-3 sm:p-4 bg-gradient-to-t from-black/30 to-transparent">
               <FontAwesomeIcon icon={faBookOpen} className="text-4xl md:text-5xl opacity-90 mb-6 drop-shadow-xl" />
               <h1 className="text-2xl md:text-3xl font-extrabold playwrite text-center leading-[1.3] drop-shadow-2xl px-2">
                 GO for better<br/>Experience.
@@ -184,18 +220,19 @@ const HelpBook = ({ data }) => {
           </Page>
 
           {/* EXTRA PAGE 1 */}
-          <Page className="bg-zinc-100 flex justify-center items-center">
+          <Page cornerStyle={isSinglePageLayout ? "single" : "right"} className="bg-zinc-100 flex justify-center items-center">
             <p className="text-zinc-400 font-bold uppercase tracking-widest text-xs">Almost There</p>
           </Page>
 
           {/* EXTRA PAGE 2 */}
-          <Page className="bg-zinc-100 flex justify-center items-center">
+          <Page cornerStyle={isSinglePageLayout ? "single" : "left"} className="bg-zinc-100 flex justify-center items-center">
             <p className="text-zinc-400 font-bold uppercase tracking-widest text-xs">The End</p>
           </Page>
 
           {/* BACK COVER */}
           <Page 
-            className="rounded-l-2xl border-r-2 border-black/10 cursor-pointer group" 
+            cornerStyle={isSinglePageLayout ? "single" : "cover-back"}
+            className="border-r-2 border-black/10 cursor-pointer group" 
             bgColor={bgColor}
             onClick={() => bookRef.current?.pageFlip()?.turnToPage(0)}
           >
@@ -205,7 +242,9 @@ const HelpBook = ({ data }) => {
              </div>
           </Page>
 
-        </HTMLFlipBook>
+            </HTMLFlipBook>
+          </div>
+        )}
       </div>
 
       {/* Image Zoom Modal */}

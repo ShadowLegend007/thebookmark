@@ -9,10 +9,10 @@ const BookRecommendation = () => {
   return (
     <div className='flex flex-col w-full'>
       <div className='w-full flex justify-between items-center mb-4'>
-        <p className='gluten text-2xl'>Book Recommendation</p>
-        <button className='nunito cursor-pointer hover:underline text-[#FF7556] font-bold' onClick={() => { navigate('/library/?type=Name&term=&filter=Book') }}>View All</button>
+        <p className='gluten text-base sm:text-2xl'>Book Recommendation</p>
+        <button className='nunito cursor-pointer hover:underline text-[#FF7556] font-bold text-xs sm:text-base' onClick={() => { navigate('/library/?type=Name&term=&filter=Book') }}>View All</button>
       </div>
-      <div className='flex gap-3 w-full overflow-x-auto example pb-4 scrollbar-hide'>
+      <div className='book-carousel example'>
         {books.slice(0,4).map((book) => (
           <BookLooks key={`demo-${book.id}`} data={book} />
         ))}

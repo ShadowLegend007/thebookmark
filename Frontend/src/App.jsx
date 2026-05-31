@@ -6,7 +6,7 @@ import { BrowserRouter } from "react-router-dom";
 
 const App = () => {
   return (
-    <div className="h-screen w-screen flex justify-center items-center overflow-hidden bg-[#F0EFE9] p-4 sm:p-8 md:p-16 xl:p-19">
+    <div className="h-screen w-screen flex justify-center items-center overflow-hidden bg-[#F0EFE9] p-1 sm:p-2 md:p-4 lg:p-6 xl:p-8">
       <BrowserRouter>
         <Home />
       </BrowserRouter>

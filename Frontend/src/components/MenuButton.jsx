@@ -16,7 +16,7 @@ const MenuButton = ({ icon, name, active, onClick, isCollapsed }) => {
       >
         <FontAwesomeIcon icon={icon} />
       </div>
-      <p className={`nunito ${!isCollapsed ? 'hidden' : 'block'} lg:flex text-lg ${active ? "font-bold opacity-90" : "font-medium opacity-70"}`}>
+      <p className={`nunito text-lg ${active ? "font-bold opacity-90" : "font-medium opacity-70"} ${isCollapsed ? "block" : "hidden"} lg:block`}>
         {name}
       </p>
     </div>

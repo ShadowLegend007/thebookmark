@@ -81,26 +81,26 @@ const UploadedBook = () => {
                         )
                     )
                 ) : (
-                <div className="w-full mt-5 p-2 flex flex-col items-center justify-center text-center px-4">
-                    <div className="relative cursor-pointer" onClick={() => window.location.reload()}>
-                        {/* Large Background Text */}
-                        <h1 className="text-[100px] md:text-[170px] font-black text-black leading-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0">
-                            404
-                        </h1>
+                <div className="w-full mt-10 sm:mt-20 flex flex-col items-center justify-center text-center px-4">
+                  <div className="relative cursor-pointer max-w-[85vw] sm:max-w-[80vw]" onClick={() => window.location.reload()}>
+                    {/* Large Background Text */}
+                    <h1 className="text-[70px] sm:text-[100px] md:text-[150px] font-black text-gray-200 leading-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0">
+                      404
+                    </h1>
 
-                        {/* Foreground Card */}
-                        <div className="relative z-10 bg-white/80 backdrop-blur-sm border-2 border-dashed border-[#FF7556] p-8 md:p-12 rounded-2xl rotate-2 hover:rotate-0 transition-transform duration-300 shadow-[8px_8px_0px_0px_#FF7556]">
-                            <div className="flex justify-center mb-4">
-                                <span className="text-6xl">🕵️‍♂️</span>
-                            </div>
-                            <h3 className="text-2xl md:text-3xl cabin font-extrabold text-gray-800 mb-2">
-                                Mission Failed.
-                            </h3>
-                            <p className="text-gray-600 gluten font-medium">
-                                We couldn't find any matches.
-                            </p>
-                        </div>
+                    {/* Foreground Card */}
+                    <div className="relative z-10 bg-white/90 backdrop-blur-sm border-2 border-dashed border-[#FF7556] p-6 sm:p-8 md:p-12 rounded-2xl rotate-2 hover:rotate-0 transition-transform duration-300 shadow-[6px_6px_0px_0px_#FF7556] w-full">
+                      <div className="flex justify-center mb-3 sm:mb-4">
+                        <span className="text-4xl sm:text-6xl">🕵️‍♂️</span>
+                      </div>
+                      <h3 className="text-xl sm:text-2xl md:text-3xl cabin font-extrabold text-gray-800 mb-1 sm:mb-2 text-nowrap">
+                        Mission Failed.
+                      </h3>
+                      <p className="text-sm sm:text-base text-gray-600 gluten font-medium">
+                        We couldn't find any matches.
+                      </p>
                     </div>
+                  </div>
                 </div>
                 )}
             </div>

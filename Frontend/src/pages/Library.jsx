@@ -96,20 +96,20 @@ const Library = () => {
 
   return (
     <div className="h-full w-full flex flex-col relative z-10 animate-fade-in-up">
-      <div className="pt-24 pr-4 lg:pr-17 pl-5 pb-2 shrink-0 z-20 flex flex-col gap-6">
+      <div className="pt-28 sm:pt-16 pr-3 sm:pr-4 lg:pr-12 pl-3 sm:pl-5 pb-2 shrink-0 z-20 flex flex-col gap-2 sm:gap-3">
         <h2
-          className="text-4xl cabin cursor-pointer w-fit"
+          className="text-xl sm:text-4xl cabin cursor-pointer w-fit"
           onClick={() => window.location.reload()}
         >
           Library
         </h2>
         <SearchBar onSearch={handleSearch} />
-        <div className="flex gap-8 border-b border-gray-300 pb-2">
+        <div className="flex gap-4 sm:gap-8 border-b border-gray-300 pb-2">
           {filters.map((filter) => (
             <button
               key={filter}
               onClick={() => setSelectedFilter(filter)}
-              className={`text-lg transition-colors duration-200 ${selectedFilter === filter
+              className={`text-sm sm:text-lg transition-colors duration-200 ${selectedFilter === filter
                 ? "font-bold text-black border-b-2 border-black -mb-2.5"
                 : "text-gray-500 hover:text-black"
                 }`}
@@ -119,9 +119,9 @@ const Library = () => {
           ))}
         </div>
       </div>
-      <div className="flex-1 w-full overflow-y-auto overflow-x-hidden scrollbar-hide">
-        <div className="flex flex-col pr-4 lg:pr-17 pl-5 pt-4 pb-8 min-h-full">
-      <div className="flex flex-wrap w-[calc(100%+20px)] overflow-x-auto example pb-4 -ml-4 scrollbar-hide">
+      <div className="flex-1 min-h-0 w-full overflow-y-auto scrollbar-hide">
+        <div className="flex flex-col pr-3 sm:pr-4 lg:pr-12 pl-3 sm:pl-5 pt-2 pb-8 sm:pb-10 min-h-full">
+      <div className="book-grid">
         {filteredMaterials.length > 0 ? (
           filteredMaterials.map((documentData, index) =>
             documentData.dataFrom === "note" ? (
@@ -137,22 +137,22 @@ const Library = () => {
             ),
           )
         ) : (
-          <div className="w-full mt-20 flex flex-col items-center justify-center text-center px-4">
-            <div className="relative cursor-pointer" onClick={() => window.location.reload()}>
+          <div className="w-full mt-10 sm:mt-20 flex flex-col items-center justify-center text-center px-4">
+            <div className="relative cursor-pointer max-w-[85vw] sm:max-w-[80vw]" onClick={() => window.location.reload()}>
               {/* Large Background Text */}
-              <h1 className="text-[100px] md:text-[170px] font-black text-black leading-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0">
+              <h1 className="text-[70px] sm:text-[100px] md:text-[150px] font-black text-gray-200 leading-none select-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-0">
                 404
               </h1>
 
               {/* Foreground Card */}
-              <div className="relative z-10 bg-white/80 backdrop-blur-sm border-2 border-dashed border-[#FF7556] p-8 md:p-12 rounded-2xl rotate-2 hover:rotate-0 transition-transform duration-300 shadow-[8px_8px_0px_0px_#FF7556]">
-                <div className="flex justify-center mb-4">
-                  <span className="text-6xl">🕵️‍♂️</span>
+              <div className="relative z-10 bg-white/90 backdrop-blur-sm border-2 border-dashed border-[#FF7556] p-6 sm:p-8 md:p-12 rounded-2xl rotate-2 hover:rotate-0 transition-transform duration-300 shadow-[6px_6px_0px_0px_#FF7556] w-full">
+                <div className="flex justify-center mb-3 sm:mb-4">
+                  <span className="text-4xl sm:text-6xl">🕵️‍♂️</span>
                 </div>
-                <h3 className="text-2xl md:text-3xl cabin font-extrabold text-gray-800 mb-2">
+                <h3 className="text-xl sm:text-2xl md:text-3xl cabin font-extrabold text-gray-800 mb-1 sm:mb-2 text-nowrap">
                   Mission Failed.
                 </h3>
-                <p className="text-gray-600 gluten font-medium">
+                <p className="text-sm sm:text-base text-gray-600 gluten font-medium">
                   We couldn't find any matches.
                 </p>
               </div>

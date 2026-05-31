@@ -155,34 +155,31 @@ const SearchBar = ({ onSearch }) => {
     <div ref={wrapperRef} className="relative w-full max-w-4xl z-50">
       <div className="flex items-center w-full bg-white rounded-full shadow-md px-3 py-2 md:px-6 md:py-3 ring-1 ring-gray-200 focus-within:ring-2 focus-within:ring-[#FF7556] transition-all relative z-50">
         {/* Custom Dropdown */}
-        <div className="relative">
+        <div className="relative shrink-0">
           <button
             onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-            className="flex items-center gap-1 md:gap-2 bg-transparent outline-none text-gray-600 font-bold cursor-pointer whitespace-nowrap text-sm md:text-base"
+            className="flex items-center gap-1.5 bg-orange-50 border border-orange-200 rounded-full px-3 py-1 outline-none text-[#FF7556] font-semibold cursor-pointer whitespace-nowrap text-xs md:text-sm"
           >
-            <span className="hidden sm:block">
+            <span>
               {options.find((opt) => opt.value === searchType)?.label}
             </span>
-            <span className="block sm:hidden">
-              {options.find((opt) => opt.value === searchType)?.label.slice(0, 3)}
-            </span>
-
             <FontAwesomeIcon
               icon={isDropdownOpen ? faChevronUp : faChevronDown}
-              className="text-[10px] md:text-xs text-gray-400"
+              className="text-[9px] md:text-[10px] text-[#FF7556]"
             />
           </button>
 
           {isDropdownOpen && (
-            <div className="absolute top-10 left-0 w-32 md:w-40 bg-white shadow-xl rounded-xl py-2 flex flex-col gap-1 ring-1 ring-black/5 z-50 animate-in fade-in zoom-in-95 duration-100">
+            <div className="absolute top-[calc(100%+8px)] left-0 w-36 md:w-40 bg-white shadow-xl rounded-xl py-2 flex flex-col gap-0.5 ring-1 ring-black/5 z-[100]">
               {options.map((opt) => (
                 <button
                   key={opt.value}
                   onClick={() => handleOptionClick(opt.value)}
-                  className={`text-left px-3 py-1.5 md:px-4 md:py-2 text-xs md:text-sm font-medium hover:bg-orange-50 hover:text-[#FF7556] transition-colors ${searchType === opt.value
+                  className={`text-left px-4 py-2 text-sm font-medium hover:bg-orange-50 hover:text-[#FF7556] transition-colors rounded-lg mx-1 ${
+                    searchType === opt.value
                       ? "text-[#FF7556] bg-orange-50"
                       : "text-gray-600"
-                    }`}
+                  }`}
                 >
                   {opt.label}
                 </button>
@@ -191,7 +188,7 @@ const SearchBar = ({ onSearch }) => {
           )}
         </div>
 
-        <div className="h-6 w-px md:h-8 md:w-1 rounded-2xl bg-[#FF7556] mx-2 md:mx-4"></div>
+        <div className="h-6 w-px md:h-8 rounded-2xl bg-[#FF7556] mx-2 md:mx-4 shrink-0"></div>
 
         <input
           type="text"
@@ -202,14 +199,14 @@ const SearchBar = ({ onSearch }) => {
           }}
           onKeyDown={handleKeyDown}
           placeholder={placeholderValue[searchType]}
-          className="flex-grow outline-none bg-transparent text-gray-700 placeholder-gray-400 text-sm md:text-lg w-full min-w-0"
+          className="flex-grow outline-none bg-transparent text-gray-700 placeholder-gray-400 text-sm md:text-base w-full min-w-0"
         />
 
         <button
           onClick={handleSearch}
-          className="bg-[#FF7556] text-white rounded-full p-2 w-8 h-8 md:p-3 md:w-12 md:h-12 flex justify-center items-center hover:bg-[#ff6b4a] transition-transform hover:scale-105 shadow-sm ml-1 md:ml-2 shrink-0"
+          className="bg-[#FF7556] text-white rounded-full p-2 w-8 h-8 md:p-2.5 md:w-10 md:h-10 flex justify-center items-center hover:bg-[#ff6b4a] transition-transform hover:scale-105 shadow-sm ml-1 md:ml-2 shrink-0"
         >
-          <FontAwesomeIcon icon={faMagnifyingGlass} className="text-sm md:text-lg" />
+          <FontAwesomeIcon icon={faMagnifyingGlass} className="text-sm" />
         </button>
       </div>
 

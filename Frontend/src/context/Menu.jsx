@@ -11,7 +11,6 @@ import {
   faCircleUser,
   faRightFromBracket,
   faCode,
-  faCross,
   faX,
 } from "@fortawesome/free-solid-svg-icons";
 import MenuBottom from "../components/MenuBottom";
@@ -30,11 +29,18 @@ const buttons = [
   { id: 9, icon: faCode, name: "Developers", navigate: "/developers" },
 ];
 
-const Menu = ({ onClick, isCollapsed }) => {
-  // console.log('Sidebar toggled. Current state:', !isCollapsed ? 'Collapsed' : 'Expanded');
-  const topButtons = buttons.filter((b) => b.id <= 5);
-  const middleButtons = buttons.filter((b) => b.id > 5 && b.id <= 8);
-  const bottomButtons = buttons.filter((b) => b.id > 8);
+const Menu = ({ onClick, isCollapsed, mobileMode = false }) => {
+  // In mobileMode: only show secondary items (id > 5)
+  // In desktop mode: show all items
+  const visibleButtons = mobileMode
+    ? buttons.filter((b) => b.id > 5)
+    : buttons;
+
+  const topButtons = mobileMode
+    ? []
+    : visibleButtons.filter((b) => b.id <= 5);
+  const middleButtons = visibleButtons.filter((b) => b.id > 5 && b.id <= 8);
+  const bottomButtons = visibleButtons.filter((b) => b.id > 8);
 
   const navigate = useNavigate();
   const location = useLocation();
@@ -52,46 +58,64 @@ const Menu = ({ onClick, isCollapsed }) => {
 
   const handleSelect = (id, path) => {
     navigate(path);
+    if (onClick) onClick();
   };
 
   return (
-    <div className={` mt-9 sm:mt-17 ${!isCollapsed ? 'h-fit' : 'h-[90%]'} sm:h-[90%] fixed sm:relative w-fit z-100`}>
-      <button
-        onClick={onClick}
-        className="cabin text-[12px] opacity-85 cursor-pointer hover:opacity-100 bg-white py-3 pr-3 rounded-r-full border-none w-full text-left flex items-center justify-start"
-        aria-label="Toggle Menu"
-      >
-        <div className="block lg:hidden">
-          {!isCollapsed ? (
-            <FontAwesomeIcon icon={faBarsProgress} className="mr-2" />
-          ):(
-            <FontAwesomeIcon icon={faX} className="mr-2" />
-          )
-          }
-        </div>
-        MENU
-      </button>
+    <div
+      className={`${
+        mobileMode
+          ? "w-full"
+          : `mt-9 sm:mt-17 ${
+              !isCollapsed ? "h-fit" : "h-[90%]"
+            } sm:h-[90%] fixed sm:relative w-fit z-100`
+      }`}
+    >
+      {/* Toggle button — only on desktop */}
+      {!mobileMode && (
+        <button
+          onClick={onClick}
+          className="cabin text-[12px] opacity-85 cursor-pointer hover:opacity-100 bg-white py-3 pr-3 rounded-r-full border-none w-full text-left hidden lg:flex items-center justify-start"
+          aria-label="Toggle Menu"
+        >
+          MENU
+        </button>
+      )}
 
-      <div onClick={onClick} className={`overflow-auto bg-white sm:mt-2 ${!isCollapsed ? 'hidden sm:block h-0' : 'w-full block sm:block h-[90%]'} sm:h-[93%]`}>
-        <MenuTop
-          buttons={topButtons}
-          activeId={activeId}
-          onSelect={handleSelect}
-          isCollapsed={isCollapsed}
-        />
-        <hr className="opacity-45" />
+      <div
+        className={
+          mobileMode
+            ? "flex flex-col w-full"
+            : `overflow-auto bg-white sm:mt-2 ${
+                !isCollapsed
+                  ? "hidden sm:block h-0"
+                  : "w-full block sm:block h-[90%]"
+              } sm:h-[93%]`
+        }
+      >
+        {topButtons.length > 0 && (
+          <>
+            <MenuTop
+              buttons={topButtons}
+              activeId={activeId}
+              onSelect={handleSelect}
+              isCollapsed={isCollapsed}
+            />
+            <hr className="opacity-45" />
+          </>
+        )}
         <MenuMiddle
           buttons={middleButtons}
           activeId={activeId}
           onSelect={handleSelect}
-          isCollapsed={isCollapsed}
+          isCollapsed={isCollapsed || mobileMode}
         />
         <hr className="opacity-45" />
         <MenuBottom
           buttons={bottomButtons}
           activeId={activeId}
           onSelect={handleSelect}
-          isCollapsed={isCollapsed}
+          isCollapsed={isCollapsed || mobileMode}
         />
       </div>
     </div>

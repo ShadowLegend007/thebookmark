@@ -18,12 +18,12 @@ const Discover = () => {
 
   return (
     <div className="h-full w-full flex flex-col relative z-10 animate-fade-in-up">
-      <div className="pt-24 pr-4 lg:pr-17 pl-5 pb-4 shrink-0 z-20 flex flex-col gap-6">
-        <h2 className="text-4xl cabin w-fit">Discover</h2>
+      <div className="pt-24 sm:pt-6 pr-3 sm:pr-4 lg:pr-12 pl-3 sm:pl-5 pb-2 sm:pb-3 shrink-0 z-20 flex flex-col gap-2 sm:gap-3">
+        <h2 className="text-xl sm:text-4xl cabin w-fit">Discover</h2>
         <SearchBar onSearch={handleSearch} />
       </div>
-      <div className="flex-1 w-full overflow-y-auto overflow-x-hidden scrollbar-hide">
-        <div className="flex flex-col pr-4 lg:pr-17 pl-5 pt-2 pb-8 min-h-full gap-8">
+      <div className="flex-1 min-h-0 w-full overflow-y-auto scrollbar-hide">
+        <div className="flex flex-col pr-3 sm:pr-4 lg:pr-12 pl-3 sm:pl-5 pt-1 pb-6 sm:pb-8 min-h-full gap-5 sm:gap-6">
           <BookRecommendation />
           <NoteRecommendation />
           <Category />

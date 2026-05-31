@@ -150,18 +150,18 @@ const Note = () => {
 
   return (
     <div className="h-full w-full overflow-y-auto overflow-x-hidden relative z-10 animate-fade-in-up scrollbar-hide">
-      <div className="flex flex-col gap-8 pt-24 pr-4 lg:pr-17 pl-5 pb-8 min-h-full">
-      <div className="flex w-full justify-between items-center sm:gap-4 sm:justify-start">
-        <div onClick={handleRead}>
-           <NotesLooks data={currentNote} />
+      <div className="flex flex-col gap-5 sm:gap-6 pt-28 sm:pt-16 pr-3 sm:pr-4 lg:pr-12 pl-3 sm:pl-5 pb-6 sm:pb-8 min-h-full">
+      <div className="flex w-full items-start gap-4 sm:gap-6">
+        <div className="shrink-0" onClick={handleRead}>
+           <NotesLooks data={currentNote} size="lg" />
         </div>
 
-        <div className="flex flex-col">
+        <div className="flex flex-col flex-1 min-w-0 gap-3 sm:gap-4">
           <ActionButtons />
-          <div className="hidden sm:flex">
+          <div className="hidden sm:block">
             <NoteDetails title={currentNote.bookName} author={currentNote.uploadedBy} />
           </div>
-          <div className="hidden sm:flex">
+          <div className="hidden sm:block">
             <AccountDetails uploadedBy={currentNote.uploadedBy} />
           </div>
         </div>
